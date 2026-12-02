@@ -1,0 +1,12 @@
+{
+  "name": "SwapPanels",
+  "description": "Moves the Now Playing view to the center of Spotify: a wide video/cover band on top with lyrics underneath, and Home as a narrower panel on the right.",
+  "preview": "preview.png",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "authors": [
+    { "name": "vZeroCoolv", "url": "https://github.com/vZeroCoolv" }
+  ],
+  "tags": ["layout", "lyrics", "now playing", "dark"]
+}

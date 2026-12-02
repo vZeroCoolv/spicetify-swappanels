@@ -1,0 +1,62 @@
+/*
+  SwapPanels - Spicetify theme
+  Layout: Library | Now Playing (big, video on top, lyrics below) | Home (fixed width)
+  Change --home-width to make the Home panel wider or narrower.
+  Change --np-art-height to make the video/cover band taller or shorter.
+*/
+
+:root {
+  --home-width: 550px;
+  --np-art-height: 50vh;
+}
+
+/* Swap panels by trading grid areas; Spotify's own grid (and top bar) stays intact */
+.Root__top-container {
+  grid-template-columns: auto 1fr var(--home-width) !important;
+}
+
+.Root__right-sidebar {
+  grid-area: main-view !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.Root__main-view {
+  grid-area: right-sidebar !important;
+  min-width: 0 !important;
+}
+
+/* Stretch every wrapper inside the Now Playing panel */
+.Root__right-sidebar-peek,
+.Root__right-sidebar-overlayWrapper,
+.Root__right-sidebar-peekContent,
+.main-nowPlayingView-container {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* The panel sizes itself now, so hide the old resize handle */
+.Root__right-sidebar > .LayoutResizer__resize-bar {
+  display: none !important;
+}
+
+/* Video / cover art: full width, capped height, lyrics underneath */
+.main-nowPlayingView-coverArtContainer {
+  aspect-ratio: auto !important;
+  width: 100% !important;
+  height: var(--np-art-height) !important;
+  overflow: hidden !important;
+}
+
+.main-nowPlayingView-coverArtContainer div,
+.main-nowPlayingView-coverArtContainer a {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.main-nowPlayingView-coverArtContainer img,
+.main-nowPlayingView-coverArtContainer video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
