@@ -60,3 +60,14 @@
   height: 100% !important;
   object-fit: cover !important;
 }
+
+/* When Now Playing is closed (e.g. clicking the cover art in the player bar),
+   collapse the middle column so Home fills the space, like normal Spotify */
+.Root__top-container:has(.Root__right-sidebar-collapsed) {
+  grid-template-columns: auto 0px 1fr !important;
+}
+
+.Root__top-container:has(.Root__right-sidebar-collapsed) .Root__right-sidebar {
+  overflow: hidden !important;
+  visibility: hidden !important;
+}
